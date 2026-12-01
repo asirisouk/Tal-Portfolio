@@ -1,0 +1,100 @@
+# Configuration for Pages CMS (app.pagescms.org), the dashboard Tal uses
+# to add and edit work without touching code. Everything it edits lives
+# in the JSON files under /data, which the site loads when it opens.
+
+media:
+  input: assets/images
+  output: assets/images
+
+content:
+  - name: settings
+    label: Site settings
+    type: file
+    path: data/site.json
+    fields:
+      - { name: email, label: Email address, type: string }
+      - { name: logo, label: Logo image (optional), type: image }
+      - { name: tagline, label: Tagline under the name, type: string }
+      - { name: introHello, label: "Home page, big welcome line", type: string }
+      - { name: introText, label: "Home page, short bio", type: text }
+      - { name: flashIntro, label: "Tattoo flash page, intro line", type: string }
+      - { name: bookingNote, label: "Tattoo flash page, booking note", type: text }
+      - { name: contactNote, label: "Contact page, intro line", type: text }
+      - { name: footer, label: Footer line, type: string }
+      - name: shopIntro
+        label: Shop section descriptions
+        type: object
+        fields:
+          - { name: prints, label: Prints description, type: text }
+          - { name: zines, label: Zines description, type: text }
+          - { name: garments, label: Garments description, type: text }
+          - { name: adornments, label: Adornments description, type: text }
+      - name: socials
+        label: Social links
+        type: object
+        list: true
+        fields:
+          - { name: label, label: "Name (instagram, tiktok, ...)", type: string }
+          - { name: url, label: Link (leave blank to hide it), type: string }
+
+  - name: works
+    label: Artwork
+    type: file
+    path: data/works.json
+    list: true
+    fields:
+      - { name: title, label: Title, type: string }
+      - name: category
+        label: Collection
+        type: select
+        options:
+          values:
+            - { value: illustrations, label: Illustrations }
+            - { value: digital, label: "Photographs, digital" }
+            - { value: film, label: "Photographs, film" }
+            - { value: collages, label: Collages }
+            - { value: tattoos, label: Tattoos }
+      - { name: medium, label: Medium or placement, type: string }
+      - { name: year, label: Year, type: string }
+      - { name: image, label: Photo, type: image }
+
+  - name: flash
+    label: Tattoo flash
+    type: file
+    path: data/flash.json
+    list: true
+    fields:
+      - { name: name, label: Name, type: string }
+      - { name: claimed, label: Claimed, type: boolean }
+      - { name: image, label: Design photo, type: image }
+
+  - name: products
+    label: Creations (shop)
+    type: file
+    path: data/products.json
+    list: true
+    fields:
+      - { name: title, label: Name, type: string }
+      - name: category
+        label: Category
+        type: select
+        options:
+          values:
+            - { value: prints, label: Prints }
+            - { value: zines, label: Zines }
+            - { value: garments, label: Garments }
+            - { value: adornments, label: Adornments }
+      - { name: price, label: Price, type: string }
+      - { name: detail, label: Size and details, type: string }
+      - { name: sold, label: Sold out, type: boolean }
+      - { name: image, label: Photo, type: image }
+
+  - name: musings
+    label: Musings
+    type: file
+    path: data/musings.json
+    list: true
+    fields:
+      - { name: title, label: Title, type: string }
+      - { name: date, label: Date, type: string }
+      - { name: body, label: Writing, type: text }
